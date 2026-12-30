@@ -1,0 +1,49 @@
+﻿杀戮尖塔 2 — 免 Steam 登录便携版 v0.115.0（9 MOD）
+==================================================
+
+怎么玩
+------
+双击游戏目录里的「SlayTheSpire2.exe」。
+
+这个同名入口是一个无控制台窗口的小启动器，它做两件事：
+1. 用游戏自带的 --force-steam off 参数启动游戏本体 SlayTheSpire2.real.exe，
+   跳过 Steam，不打开 Steam、不登录账号。
+2. 在当前子进程里把 APPDATA / LOCALAPPDATA 指向本文件夹的 PortableData，
+   不会改动原电脑的存档。
+
+不要改掉 SlayTheSpire2.real.exe 的名字，也不要删除 SlayTheSpire2.pck、
+data_sts2_windows_x86_64 和 PortableData；直接启动 .real.exe 不会进入离线模式。
+
+换电脑
+------
+先完全退出游戏，再把整个 SlayTheSpire2-Portable 文件夹复制到新电脑（路径随意，
+不要只复制 exe，也不要拆散里面的文件）。在新电脑上双击「SlayTheSpire2.exe」即可。
+新电脑不需要安装 Steam，也不需要登录 Steam；不需要联网。
+
+里面保留了什么
+--------------
+- 只保留 Steam 中已本地启用的 9 个创意工坊 MOD：
+  sts2_lan_coop（局域网联机 / LAN Multiplayer）
+  WhoCarried（Who Carried? 2.0）
+  STS2-ShowPlayerHandCards（显示队友手牌）
+  JmcModLib
+  TeamHandView（联机时查看队友手牌）
+  RandomForeseer（随机数预测）
+  STS2-RitsuLib
+  BaseLib
+  intentgraph2（意图状态机）
+- 未启用的创意工坊项目和原来的本地 MOD 均未装入离线包。
+- MOD 存档位：PortableData\SlayTheSpire2\default\1\modded\profile1（已重置为新档）
+- 未装 MOD 时的旧存档：...\default\1\profile1
+- 原电脑的画面、按键、音量设置
+
+注意
+----
+- 旧 32 MOD 存档依赖已取消启用的 SparringPartnerMod（该存档的角色就是此 MOD 的），
+  无法只用这 9 个 MOD 载入，因此没有混入本包；旧档已在原电脑的
+  .work\offline-old-32mods 单独备份。
+- 原来的 .cmd 启动器已删除；如需临时禁用 MOD，可以在快捷方式里给 SlayTheSpire2.exe
+  追加 --nomods 参数（一般不需要）。
+- Steam 联机、创意工坊更新、云存档、排行榜不可用；sts2_lan_coop 的局域网功能未做联机验证。
+- 离线进度写入 PortableData；原 Steam 目录里的存档仍保持我们制作便携版时的状态。
+- 回退：直接用 Steam 启动原游戏即可，或删除 SlayTheSpire2-Portable 文件夹。
